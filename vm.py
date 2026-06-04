@@ -128,11 +128,8 @@ class VirtualMachine:
             self.ip += 1
 
     def resolve(self, x):
-        if isinstance(x, str) and not x.startswith('"') and x in self.env:
-            return self.env[x]
+    if isinstance(x, str) and x.startswith('"') and x.endswith('"'):
         return x
-
-    def resolve(self, x):
-        if isinstance(x, str) and x in self.env:
-            return self.env[x]
-        return x
+    if isinstance(x, str) and x in self.env:
+        return self.env[x]
+    return x
